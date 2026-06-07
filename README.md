@@ -17,6 +17,19 @@ AI-powered resume tailoring web application. Upload your CV, paste a job descrip
 - PostgreSQL
 - OpenAI API key
 
+### Database
+
+```bash
+sudo -u postgres psql
+
+CREATE DATABASE aicv;
+CREATE USER postgres WITH ENCRYPTED PASSWORD 'postgres';
+GRANT ALL PRIVILEGES ON DATABASE aicv TO postgres;
+\q
+```
+
+TypeORM will auto-create tables on first run (`synchronize: true` in dev).
+
 ### Backend
 
 ```bash
