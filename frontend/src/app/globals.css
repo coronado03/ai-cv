@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+/*
+  @theme (without "inline") registers values as real CSS custom properties at :root
+  AND generates Tailwind utility classes. This makes var(--color-*) work everywhere.
+*/
+@theme {
+  --color-background: #09090b;
+  --color-foreground: #fafafa;
+  --color-muted: #71717a;
+  --color-border: #27272a;
+  --color-surface: #111113;
+  --color-card: #18181b;
+  --color-accent: #eab308;
+  --color-accent-hover: #ca8a04;
+  --color-accent-light: #1c1400;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+input, textarea, select {
+  color-scheme: dark;
+}
+
+/* Radix Dropdown animation */
+@keyframes dropdownFadeIn {
+  from { opacity: 0; transform: scale(0.96) translateY(-4px); }
+  to   { opacity: 1; transform: scale(1)    translateY(0);    }
+}
+@keyframes dropdownFadeOut {
+  from { opacity: 1; transform: scale(1)    translateY(0);    }
+  to   { opacity: 0; transform: scale(0.96) translateY(-4px); }
+}
+[data-radix-popper-content-wrapper] [data-state="open"]  { animation: dropdownFadeIn  0.15s ease-out; }
+[data-radix-popper-content-wrapper] [data-state="closed"]{ animation: dropdownFadeOut 0.12s ease-in;  }
+
+/* Radix Toast animation */
+@keyframes toastSlideIn {
+  from { transform: translateX(calc(100% + 1.5rem)); opacity: 0; }
+  to   { transform: translateX(0);                   opacity: 1; }
+}
+@keyframes toastSlideOut {
+  from { transform: translateX(0);                   opacity: 1; }
+  to   { transform: translateX(calc(100% + 1.5rem)); opacity: 0; }
+}
+[data-radix-toast-viewport] [data-state="open"]  { animation: toastSlideIn  0.2s ease-out; }
+[data-radix-toast-viewport] [data-state="closed"]{ animation: toastSlideOut 0.15s ease-in; }
