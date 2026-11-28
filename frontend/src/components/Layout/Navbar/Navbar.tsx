@@ -10,6 +10,7 @@ import {
   RiDashboard2Line,
   RiFileTextLine,
   RiArrowDownSLine,
+  RiHome4Line,
 } from "react-icons/ri";
 
 const navLinks = [
@@ -31,12 +32,13 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-50 border-b border-border bg-background/90 backdrop-blur-md">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2.5 text-lg font-bold text-foreground">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-[11px] font-black text-black">
-            AI
-          </span>
-          CV <span className="text-accent">Reviewer</span>
+        {/* Home */}
+        <Link
+          href="/"
+          aria-label="Home"
+          className="flex items-center text-foreground transition-colors hover:text-accent"
+        >
+          <RiHome4Line className="h-5 w-5" />
         </Link>
 
         {/* Nav links */}

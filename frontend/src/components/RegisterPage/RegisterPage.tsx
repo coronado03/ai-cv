@@ -102,9 +102,6 @@ export default function RegisterPage() {
       <div className="relative w-full max-w-sm">
         <div className="rounded-2xl border border-border bg-card p-8 shadow-2xl shadow-black/60">
           <div className="text-center">
-            <div className="mx-auto mb-4 flex h-10 w-10 items-center justify-center rounded-xl bg-accent text-[11px] font-black text-black">
-              AI
-            </div>
             <h1 className="text-2xl font-bold text-foreground">
               Create your account
             </h1>
