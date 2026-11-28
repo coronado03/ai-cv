@@ -7,12 +7,12 @@ import { useAuth } from "@/contexts/AuthContext";
 import { RiLoader4Line } from "react-icons/ri";
 import FormField from "@/components/shared/FormField";
 
-interface FormState {
+type FormState = {
   email: string;
   password: string;
 }
 
-interface FieldErrors {
+type FieldErrors = {
   email?: string;
   password?: string;
 }
