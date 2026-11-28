@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { RiLoader4Line } from "react-icons/ri";
-import FormField from "@/components/shared/FormField";
+import FormField from "@/components/shared/FormField/FormField";
 import FileDropzone from "./FileDropzone";
 
 type FormErrors = {

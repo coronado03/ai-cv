@@ -5,20 +5,26 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
 import { RiLoader4Line } from "react-icons/ri";
-import FormField from "@/components/shared/FormField";
+import FormField from "@/components/shared/FormField/FormField";
 
 type FormState = {
+  firstName: string;
+  lastName: string;
   email: string;
   password: string;
-}
+};
 
 type FieldErrors = {
+  firstName?: string;
+  lastName?: string;
   email?: string;
   password?: string;
-}
+};
 
 function validate(fields: FormState): FieldErrors {
   const errors: FieldErrors = {};
+  if (!fields.firstName.trim()) errors.firstName = "First name is required.";
+  if (!fields.lastName.trim()) errors.lastName = "Last name is required.";
   if (!fields.email) {
     errors.email = "Email is required.";
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(fields.email)) {
@@ -32,10 +38,15 @@ function validate(fields: FormState): FieldErrors {
   return errors;
 }
 
-export default function LoginPage() {
+export default function RegisterPage() {
   const router = useRouter();
   const { setAuth } = useAuth();
-  const [fields, setFields] = useState<FormState>({ email: "", password: "" });
+  const [fields, setFields] = useState<FormState>({
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+  });
   const [errors, setErrors] = useState<FieldErrors>({});
   const [serverError, setServerError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -60,7 +71,7 @@ export default function LoginPage() {
 
     setLoading(true);
     try {
-      const res = await fetch("/api/auth/login", {
+      const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(fields),
@@ -68,7 +79,7 @@ export default function LoginPage() {
       const data = await res.json().catch(() => null);
 
       if (!res.ok) {
-        setServerError(data?.message ?? "Invalid email or password.");
+        setServerError(data?.message ?? "Something went wrong. Please try again.");
         return;
       }
 
@@ -95,10 +106,10 @@ export default function LoginPage() {
               AI
             </div>
             <h1 className="text-2xl font-bold text-foreground">
-              Welcome back
+              Create your account
             </h1>
             <p className="mt-2 text-sm text-muted">
-              Log in to access your resume analyses
+              Start tailoring your resume in under a minute
             </p>
           </div>
 
@@ -108,6 +119,31 @@ export default function LoginPage() {
                 {serverError}
               </div>
             )}
+
+            <div className="grid grid-cols-2 gap-4">
+              <FormField
+                id="firstName"
+                name="firstName"
+                type="text"
+                label="First name"
+                autoComplete="given-name"
+                value={fields.firstName}
+                onChange={handleChange}
+                placeholder="Jane"
+                error={errors.firstName}
+              />
+              <FormField
+                id="lastName"
+                name="lastName"
+                type="text"
+                label="Last name"
+                autoComplete="family-name"
+                value={fields.lastName}
+                onChange={handleChange}
+                placeholder="Doe"
+                error={errors.lastName}
+              />
+            </div>
 
             <FormField
               id="email"
@@ -126,19 +162,11 @@ export default function LoginPage() {
               name="password"
               type="password"
               label="Password"
-              autoComplete="current-password"
+              autoComplete="new-password"
               value={fields.password}
               onChange={handleChange}
-              placeholder="••••••••"
+              placeholder="Min. 8 characters"
               error={errors.password}
-              labelExtra={
-                <a
-                  href="#"
-                  className="text-xs font-medium text-accent hover:text-accent-hover"
-                >
-                  Forgot password?
-                </a>
-              }
             />
 
             <button
@@ -147,17 +175,29 @@ export default function LoginPage() {
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
               {loading && <RiLoader4Line className="h-4 w-4 animate-spin" />}
-              {loading ? "Logging in…" : "Log in"}
+              {loading ? "Creating account…" : "Create account"}
             </button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-muted">
-            Don&apos;t have an account?{" "}
+          <p className="mt-4 text-center text-xs text-muted">
+            By signing up, you agree to our{" "}
+            <a href="#" className="underline underline-offset-2 hover:text-foreground">
+              Terms of Service
+            </a>{" "}
+            and{" "}
+            <a href="#" className="underline underline-offset-2 hover:text-foreground">
+              Privacy Policy
+            </a>
+            .
+          </p>
+
+          <p className="mt-5 text-center text-sm text-muted">
+            Already have an account?{" "}
             <Link
-              href="/register"
+              href="/login"
               className="font-medium text-accent hover:text-accent-hover"
             >
-              Sign up for free
+              Log in
             </Link>
           </p>
         </div>
