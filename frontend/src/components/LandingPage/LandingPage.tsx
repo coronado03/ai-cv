@@ -35,22 +35,8 @@ export default function LandingPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-background">
-        {/* Yellow radial glow */}
-        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-          <div className="h-[700px] w-[700px] rounded-full bg-accent/10 blur-[120px]" />
-        </div>
-        {/* Subtle grid overlay */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              "linear-gradient(#fafafa 1px, transparent 1px), linear-gradient(90deg, #fafafa 1px, transparent 1px)",
-            backgroundSize: "48px 48px",
-          }}
-        />
-
-        <div className="relative mx-auto max-w-6xl px-6 py-36 text-center">
+      <section className="bg-background">
+        <div className="mx-auto max-w-6xl px-6 py-36 text-center">
           <span className="mx-auto inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3.5 py-1.5 text-xs font-medium text-muted">
             <RiFlaskLine className="h-3.5 w-3.5 text-accent" />
             Research prototype &middot; bachelor&apos;s thesis project

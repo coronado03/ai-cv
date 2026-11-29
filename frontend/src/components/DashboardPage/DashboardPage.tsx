@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { useAuth } from "@/contexts/AuthContext";
+import { useRequireAuth } from "@/hooks/useRequireAuth";
 import { RiAddLine, RiFileTextLine, RiTimeLine, RiCheckboxCircleLine } from "react-icons/ri";
 import SubmissionHistory, { type Submission } from "./SubmissionHistory";
 
@@ -15,7 +15,7 @@ function formatDate(iso: string) {
 }
 
 export default function DashboardPage() {
-  const { token, user } = useAuth();
+  const { token, user } = useRequireAuth();
   const [history, setHistory] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

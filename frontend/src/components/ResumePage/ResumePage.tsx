@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useAuth } from "@/contexts/AuthContext";
+import { useRequireAuth } from "@/hooks/useRequireAuth";
 import { RiLoader4Line } from "react-icons/ri";
 import FormField from "@/components/shared/FormField/FormField";
 import FileDropzone from "./FileDropzone";
@@ -14,7 +14,7 @@ type FormErrors = {
 
 export default function ResumePage() {
   const router = useRouter();
-  const { token } = useAuth();
+  const { token } = useRequireAuth();
   const [file, setFile] = useState<File | null>(null);
   const [jobDescription, setJobDescription] = useState("");
   const [targetRole, setTargetRole] = useState("");
@@ -45,11 +45,6 @@ export default function ResumePage() {
     const errs = validate();
     if (Object.keys(errs).length > 0) {
       setErrors(errs);
-      return;
-    }
-
-    if (!token) {
-      router.push("/login");
       return;
     }
 

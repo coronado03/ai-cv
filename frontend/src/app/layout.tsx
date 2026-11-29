@@ -27,7 +27,7 @@ export default function RootLayout({
           <main className="flex-1">{children}</main>
           <footer className="border-t border-border py-6 text-center text-xs text-muted">
             © {new Date().getFullYear()}{" "}
-            <span className="text-accent font-semibold">CV Reviewer</span>
+            <span className="text-accent font-semibold">Sebastian Coronado</span>
             {" "}— All rights reserved.
           </footer>
         </Providers>
