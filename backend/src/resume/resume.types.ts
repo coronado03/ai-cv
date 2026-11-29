@@ -19,6 +19,24 @@ export interface EducationEntry {
   year: string;
 }
 
+export interface AtsCheck {
+  rule: string;
+  passed: boolean;
+  detail?: string;
+}
+
+export interface AtsReport {
+  checks: AtsCheck[];
+  flaggedIssues: string[];
+  matchedKeywords: string[];
+}
+
+export interface MarketTrends {
+  keywords: string[];
+  summary?: string;
+  searchPerformed: boolean;
+}
+
 export interface ResumeData {
   name: string;
   contact: ContactInfo;
@@ -26,4 +44,6 @@ export interface ResumeData {
   experience: ExperienceEntry[];
   education: EducationEntry[];
   skills: string[];
+  atsReport?: AtsReport;
+  marketTrends?: MarketTrends;
 }

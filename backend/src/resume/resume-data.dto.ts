@@ -1,5 +1,11 @@
 import { Type } from 'class-transformer';
-import { IsArray, IsOptional, IsString, ValidateNested } from 'class-validator';
+import {
+  IsArray,
+  IsBoolean,
+  IsOptional,
+  IsString,
+  ValidateNested,
+} from 'class-validator';
 
 export class ContactInfoDto {
   @IsOptional()
@@ -49,6 +55,46 @@ export class EducationEntryDto {
   year!: string;
 }
 
+export class AtsCheckDto {
+  @IsString()
+  rule!: string;
+
+  @IsBoolean()
+  passed!: boolean;
+
+  @IsOptional()
+  @IsString()
+  detail?: string;
+}
+
+export class AtsReportDto {
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => AtsCheckDto)
+  checks!: AtsCheckDto[];
+
+  @IsArray()
+  @IsString({ each: true })
+  flaggedIssues!: string[];
+
+  @IsArray()
+  @IsString({ each: true })
+  matchedKeywords!: string[];
+}
+
+export class MarketTrendsDto {
+  @IsArray()
+  @IsString({ each: true })
+  keywords!: string[];
+
+  @IsOptional()
+  @IsString()
+  summary?: string;
+
+  @IsBoolean()
+  searchPerformed!: boolean;
+}
+
 export class ResumeDataDto {
   @IsString()
   name!: string;
@@ -74,4 +120,14 @@ export class ResumeDataDto {
   @IsArray()
   @IsString({ each: true })
   skills!: string[];
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => AtsReportDto)
+  atsReport?: AtsReportDto;
+
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => MarketTrendsDto)
+  marketTrends?: MarketTrendsDto;
 }
