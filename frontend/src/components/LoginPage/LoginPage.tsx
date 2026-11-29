@@ -4,8 +4,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/contexts/AuthContext";
-import { RiLoader4Line } from "react-icons/ri";
 import FormField from "@/components/shared/FormField/FormField";
+import Spinner from "@/components/shared/Spinner/Spinner";
 
 type FormState = {
   email: string;
@@ -135,7 +135,7 @@ export default function LoginPage() {
               disabled={loading}
               className="flex w-full items-center justify-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-black transition-colors hover:bg-accent-hover disabled:cursor-not-allowed disabled:opacity-60"
             >
-              {loading && <RiLoader4Line className="h-4 w-4 animate-spin" />}
+              {loading && <Spinner size="sm" />}
               {loading ? "Logging in…" : "Log in"}
             </button>
           </form>

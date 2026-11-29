@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { RiArrowRightSLine, RiDeleteBinLine } from "react-icons/ri";
+import Spinner from "@/components/shared/Spinner/Spinner";
 
 export type Submission = {
   id: string;
@@ -80,7 +81,11 @@ export default function SubmissionHistory({
         )}
       </div>
 
-      {loading && <p className="mt-6 text-sm text-muted">Loading…</p>}
+      {loading && (
+        <div className="mt-6 flex items-center justify-center py-12">
+          <Spinner className="text-accent" />
+        </div>
+      )}
 
       {error && <p className="mt-6 text-sm text-red-400">{error}</p>}
 

@@ -13,6 +13,7 @@ import type { Meta, ResumeData } from "./types";
 import ResumePreview from "./ResumePreview";
 import AtsReportPanel from "./AtsReportPanel";
 import MarketTrendsPanel from "./MarketTrendsPanel";
+import Spinner from "@/components/shared/Spinner/Spinner";
 
 function parseResume(raw: string): ResumeData | null {
   try {
@@ -28,6 +29,7 @@ export default function ResultsPage() {
   const [pdfBase64, setPdfBase64] = useState<string>("");
   const [meta, setMeta] = useState<Meta | null>(null);
   const [toastOpen, setToastOpen] = useState(false);
+  const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
     const storedResult = sessionStorage.getItem("resumeResult") ?? "";
@@ -45,6 +47,8 @@ export default function ResultsPage() {
         // ignore
       }
     }
+
+    setLoaded(true);
   }, []);
 
   function handleDownload() {
@@ -118,7 +122,7 @@ export default function ResultsPage() {
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">
             AI-tailored resume
           </span>
-          {resumeData?.atsReport ? (
+          {!loaded ? null : resumeData?.atsReport ? (
             <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
               {resumeData.atsReport.checks.filter((c) => c.passed).length}/
               {resumeData.atsReport.checks.length} ATS checks passed
@@ -130,7 +134,11 @@ export default function ResultsPage() {
           )}
         </div>
 
-        {resumeData ? (
+        {!loaded ? (
+          <div className="flex items-center justify-center py-20">
+            <Spinner size="lg" className="text-accent" />
+          </div>
+        ) : resumeData ? (
           <ResumePreview resumeData={resumeData} />
         ) : (
           /* ── Fallback plain text ── */
