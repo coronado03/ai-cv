@@ -19,6 +19,24 @@ export type EducationEntry = {
   year: string;
 };
 
+export type AtsCheck = {
+  rule: string;
+  passed: boolean;
+  detail?: string;
+};
+
+export type AtsReport = {
+  checks: AtsCheck[];
+  flaggedIssues: string[];
+  matchedKeywords: string[];
+};
+
+export type MarketTrends = {
+  keywords: string[];
+  summary?: string;
+  searchPerformed: boolean;
+};
+
 export type ResumeData = {
   name: string;
   contact: ContactInfo;
@@ -26,6 +44,8 @@ export type ResumeData = {
   experience: ExperienceEntry[];
   education: EducationEntry[];
   skills: string[];
+  atsReport?: AtsReport;
+  marketTrends?: MarketTrends;
 };
 
 export type Meta = {

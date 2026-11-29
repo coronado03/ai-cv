@@ -128,14 +128,6 @@ export default function LoginPage() {
               onChange={handleChange}
               placeholder="••••••••"
               error={errors.password}
-              labelExtra={
-                <a
-                  href="#"
-                  className="text-xs font-medium text-accent hover:text-accent-hover"
-                >
-                  Forgot password?
-                </a>
-              }
             />
 
             <button

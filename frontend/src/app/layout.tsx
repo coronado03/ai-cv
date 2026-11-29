@@ -10,7 +10,7 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "CV Reviewer",
+  title: "CV Reviewer — Thesis Research",
   description: "Get AI-powered feedback on your resume and stand out to employers.",
 };
 

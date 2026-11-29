@@ -176,18 +176,6 @@ export default function RegisterPage() {
             </button>
           </form>
 
-          <p className="mt-4 text-center text-xs text-muted">
-            By signing up, you agree to our{" "}
-            <a href="#" className="underline underline-offset-2 hover:text-foreground">
-              Terms of Service
-            </a>{" "}
-            and{" "}
-            <a href="#" className="underline underline-offset-2 hover:text-foreground">
-              Privacy Policy
-            </a>
-            .
-          </p>
-
           <p className="mt-5 text-center text-sm text-muted">
             Already have an account?{" "}
             <Link

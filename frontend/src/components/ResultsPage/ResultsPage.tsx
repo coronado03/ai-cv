@@ -11,6 +11,8 @@ import {
 } from "react-icons/ri";
 import type { Meta, ResumeData } from "./types";
 import ResumePreview from "./ResumePreview";
+import AtsReportPanel from "./AtsReportPanel";
+import MarketTrendsPanel from "./MarketTrendsPanel";
 
 function parseResume(raw: string): ResumeData | null {
   try {
@@ -116,9 +118,16 @@ export default function ResultsPage() {
           <span className="text-xs font-semibold uppercase tracking-wide text-muted">
             AI-tailored resume
           </span>
-          <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
-            ATS-ready
-          </span>
+          {resumeData?.atsReport ? (
+            <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 text-xs font-semibold text-emerald-400">
+              {resumeData.atsReport.checks.filter((c) => c.passed).length}/
+              {resumeData.atsReport.checks.length} ATS checks passed
+            </span>
+          ) : (
+            <span className="rounded-full bg-surface px-2.5 py-0.5 text-xs font-semibold text-muted">
+              ATS report unavailable
+            </span>
+          )}
         </div>
 
         {resumeData ? (
@@ -130,6 +139,11 @@ export default function ResultsPage() {
           </pre>
         )}
       </div>
+
+      {resumeData?.atsReport && <AtsReportPanel atsReport={resumeData.atsReport} />}
+      {resumeData?.marketTrends && (
+        <MarketTrendsPanel marketTrends={resumeData.marketTrends} />
+      )}
 
       {/* Bottom actions */}
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
