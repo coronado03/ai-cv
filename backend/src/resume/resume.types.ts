@@ -16,7 +16,18 @@ export interface ExperienceEntry {
 export interface EducationEntry {
   degree: string;
   institution: string;
-  year: string;
+  year?: string;
+}
+
+export interface LanguageEntry {
+  language: string;
+  proficiency?: string;
+}
+
+export interface CourseEntry {
+  name: string;
+  issuer?: string;
+  year?: string;
 }
 
 export interface AtsCheck {
@@ -44,6 +55,8 @@ export interface ResumeData {
   experience: ExperienceEntry[];
   education: EducationEntry[];
   skills: string[];
+  languages?: LanguageEntry[];
+  courses?: CourseEntry[];
   atsReport?: AtsReport;
   marketTrends?: MarketTrends;
 }

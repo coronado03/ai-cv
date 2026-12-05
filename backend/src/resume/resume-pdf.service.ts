@@ -146,11 +146,12 @@ export class ResumePdfService {
             .fontSize(10.5)
             .fillColor('#000000')
             .text(edu.institution ?? '', { width: usableWidth });
+          const eduSubtitle = [edu.degree, edu.year].filter(Boolean).join('   ·   ');
           doc
             .font('Helvetica')
             .fontSize(10)
             .fillColor('#333333')
-            .text(`${edu.degree ?? ''}   ·   ${edu.year ?? ''}`, { width: usableWidth });
+            .text(eduSubtitle, { width: usableWidth });
           doc.fillColor('#000000');
           doc.moveDown(0.4);
         }
@@ -167,6 +168,43 @@ export class ResumePdfService {
             lineGap: 2,
             width: usableWidth,
           });
+      }
+
+      /* ── Languages ── */
+      if (data.languages?.length) {
+        sectionHeader('Languages');
+        const languagesText = data.languages
+          .map((lang) =>
+            lang.proficiency ? `${lang.language} (${lang.proficiency})` : lang.language,
+          )
+          .join('   ·   ');
+        doc
+          .font('Helvetica')
+          .fontSize(10)
+          .fillColor('#111111')
+          .text(languagesText, { lineGap: 2, width: usableWidth });
+      }
+
+      /* ── Courses ── */
+      if (data.courses?.length) {
+        sectionHeader('Courses & Certifications');
+        for (const course of data.courses) {
+          const courseSubtitle = [course.issuer, course.year].filter(Boolean).join('   ·   ');
+          doc
+            .font('Helvetica-Bold')
+            .fontSize(10.5)
+            .fillColor('#000000')
+            .text(course.name ?? '', { width: usableWidth });
+          if (courseSubtitle) {
+            doc
+              .font('Helvetica')
+              .fontSize(10)
+              .fillColor('#333333')
+              .text(courseSubtitle, { width: usableWidth });
+            doc.fillColor('#000000');
+          }
+          doc.moveDown(0.3);
+        }
       }
 
       doc.end();

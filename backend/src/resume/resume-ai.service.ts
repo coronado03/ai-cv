@@ -52,7 +52,7 @@ export class ResumeAiService {
 
     const systemPrompt = `You are a professional resume writer specialising in ATS optimisation.
 Rewrite the provided resume to naturally incorporate relevant keywords from the job description and, where truthful, from the market trend signals provided.
-Preserve all factual information — do not invent or add experience that was not in the original.
+Preserve all factual information — do not invent or add experience that was not in the original. In particular, you MUST carry over every language skill and every course/certification listed in the original resume into the "languages" and "courses" fields respectively — never drop these sections even though they are optional in the schema.
 
 Follow these ATS formatting rules, and self-check your output against them:
 1. Use exactly these section headers, spelled out in full: Summary, Experience, Education, Skills. No abbreviations, icons, or emoji in headers.
@@ -66,7 +66,7 @@ Follow these ATS formatting rules, and self-check your output against them:
 
 After rewriting, honestly evaluate your own output against the rules above and populate "atsReport" and "marketTrends" in the JSON exactly as specified below. If a rule could not be fully satisfied given the original resume content, set "passed": false and briefly explain why in "detail". If no market trend signals were supplied below, set "marketTrends.searchPerformed" to false and "marketTrends.keywords" to an empty array.
 
-Return ONLY a valid JSON object with this exact schema (omit optional fields if not present in the original):
+Return ONLY a valid JSON object with this exact schema (omit optional fields, and the entire "languages" or "courses" arrays, only if that information is genuinely absent from the original resume):
 {
   "name": "Full Name",
   "contact": {
@@ -89,10 +89,16 @@ Return ONLY a valid JSON object with this exact schema (omit optional fields if 
     {
       "degree": "Degree Name",
       "institution": "University Name",
-      "year": "Year"
+      "year": "Year (OMIT this field entirely if the original resume does not state a year/date for this entry — never invent one or write placeholder text like 'Year')"
     }
   ],
   "skills": ["Skill A", "Skill B", "Skill C"],
+  "languages": [
+    { "language": "Language name", "proficiency": "e.g. Native, Fluent, B2 (omit if not stated in the original)" }
+  ],
+  "courses": [
+    { "name": "Course/certification name", "issuer": "Issuing organization (omit if not stated)", "year": "Year (omit if not stated)" }
+  ],
   "atsReport": {
     "checks": [
       { "rule": "Short rule name", "passed": true, "detail": "Optional short note" }

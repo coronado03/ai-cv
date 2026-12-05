@@ -24,6 +24,7 @@ export class ResumeController {
   constructor(private readonly resumeService: ResumeService) {}
 
   @Post('submit')
+  // Current version of the app: uploaded PDFs are kept in memory only (not persisted to disk/object storage) and discarded after this request is processed.
   @UseInterceptors(FileInterceptor('resume', { storage: memoryStorage() }))
   submit(
     @UploadedFile(

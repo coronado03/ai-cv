@@ -51,8 +51,31 @@ export class EducationEntryDto {
   @IsString()
   institution!: string;
 
+  @IsOptional()
   @IsString()
-  year!: string;
+  year?: string;
+}
+
+export class LanguageEntryDto {
+  @IsString()
+  language!: string;
+
+  @IsOptional()
+  @IsString()
+  proficiency?: string;
+}
+
+export class CourseEntryDto {
+  @IsString()
+  name!: string;
+
+  @IsOptional()
+  @IsString()
+  issuer?: string;
+
+  @IsOptional()
+  @IsString()
+  year?: string;
 }
 
 export class AtsCheckDto {
@@ -120,6 +143,18 @@ export class ResumeDataDto {
   @IsArray()
   @IsString({ each: true })
   skills!: string[];
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => LanguageEntryDto)
+  languages?: LanguageEntryDto[];
+
+  @IsOptional()
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CourseEntryDto)
+  courses?: CourseEntryDto[];
 
   @IsOptional()
   @ValidateNested()
