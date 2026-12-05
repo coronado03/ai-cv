@@ -29,13 +29,14 @@ export class ResumeController {
   submit(
     @UploadedFile(
       new ParseFilePipe({
+        fileIsRequired: false,
         validators: [
           new MaxFileSizeValidator({ maxSize: 5 * 1024 * 1024 }),
           new FileTypeValidator({ fileType: 'application/pdf' }),
         ],
       }),
     )
-    file: Express.Multer.File,
+    file: Express.Multer.File | undefined,
     @Body('jobDescription') jobDescription: string,
     @Request() req: { user: { id: string; email: string } },
   ) {

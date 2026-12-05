@@ -5,9 +5,10 @@ import { ResumeService } from './resume.service.js';
 import { ResumeAiService } from './resume-ai.service.js';
 import { ResumePdfService } from './resume-pdf.service.js';
 import { ResumeController } from './resume.controller.js';
+import { SettingsModule } from '../settings/settings.module.js';
 
 @Module({
-  imports: [TypeOrmModule.forFeature([Resume])],
+  imports: [TypeOrmModule.forFeature([Resume]), SettingsModule],
   providers: [ResumeService, ResumeAiService, ResumePdfService],
   controllers: [ResumeController],
 })
