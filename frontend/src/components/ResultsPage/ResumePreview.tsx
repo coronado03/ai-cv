@@ -1,7 +1,9 @@
 import {
+  RiAwardLine,
   RiBriefcaseLine,
   RiGraduationCapLine,
   RiToolsLine,
+  RiTranslate2,
   RiUserLine,
 } from "react-icons/ri";
 import type { ResumeData } from "./types";
@@ -102,9 +104,11 @@ export default function ResumePreview({ resumeData }: { resumeData: ResumeData }
                   <span className="font-semibold text-foreground">
                     {edu.institution}
                   </span>
-                  <span className="shrink-0 text-xs text-muted">
-                    {edu.year}
-                  </span>
+                  {edu.year && (
+                    <span className="shrink-0 text-xs text-muted">
+                      {edu.year}
+                    </span>
+                  )}
                 </div>
                 <p className="text-sm text-muted">{edu.degree}</p>
               </div>
@@ -124,6 +128,47 @@ export default function ResumePreview({ resumeData }: { resumeData: ResumeData }
               >
                 {skill}
               </span>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {/* Languages */}
+      {resumeData.languages && resumeData.languages.length > 0 && (
+        <Section icon={RiTranslate2} title="Languages">
+          <div className="flex flex-wrap gap-2">
+            {resumeData.languages.map((lang, i) => (
+              <span
+                key={i}
+                className="rounded-md border border-border bg-surface px-2.5 py-1 text-xs font-medium text-foreground"
+              >
+                {lang.proficiency ? `${lang.language} (${lang.proficiency})` : lang.language}
+              </span>
+            ))}
+          </div>
+        </Section>
+      )}
+
+      {/* Courses */}
+      {resumeData.courses && resumeData.courses.length > 0 && (
+        <Section icon={RiAwardLine} title="Courses & Certifications">
+          <div className="space-y-3">
+            {resumeData.courses.map((course, i) => (
+              <div key={i}>
+                <div className="flex items-baseline justify-between gap-2">
+                  <span className="font-semibold text-foreground">
+                    {course.name}
+                  </span>
+                  {course.year && (
+                    <span className="shrink-0 text-xs text-muted">
+                      {course.year}
+                    </span>
+                  )}
+                </div>
+                {course.issuer && (
+                  <p className="text-sm text-muted">{course.issuer}</p>
+                )}
+              </div>
             ))}
           </div>
         </Section>

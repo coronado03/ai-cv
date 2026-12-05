@@ -16,7 +16,18 @@ export type ExperienceEntry = {
 export type EducationEntry = {
   degree: string;
   institution: string;
-  year: string;
+  year?: string;
+};
+
+export type LanguageEntry = {
+  language: string;
+  proficiency?: string;
+};
+
+export type CourseEntry = {
+  name: string;
+  issuer?: string;
+  year?: string;
 };
 
 export type AtsCheck = {
@@ -44,6 +55,8 @@ export type ResumeData = {
   experience: ExperienceEntry[];
   education: EducationEntry[];
   skills: string[];
+  languages?: LanguageEntry[];
+  courses?: CourseEntry[];
   atsReport?: AtsReport;
   marketTrends?: MarketTrends;
 };

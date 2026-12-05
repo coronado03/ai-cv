@@ -7,10 +7,9 @@ import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import {
   RiUser3Line,
   RiLogoutBoxRLine,
-  RiDashboard2Line,
-  RiFileTextLine,
   RiArrowDownSLine,
   RiHome4Line,
+  RiSettings4Line,
 } from "react-icons/ri";
 
 const navLinks = [
@@ -84,20 +83,11 @@ export default function Navbar() {
                 >
                   <DropdownMenu.Item asChild>
                     <Link
-                      href="/dashboard"
+                      href="/settings"
                       className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-foreground outline-none transition-colors hover:bg-surface"
                     >
-                      <RiDashboard2Line className="h-4 w-4 text-muted" />
-                      Dashboard
-                    </Link>
-                  </DropdownMenu.Item>
-                  <DropdownMenu.Item asChild>
-                    <Link
-                      href="/resume"
-                      className="flex cursor-pointer items-center gap-2.5 rounded-lg px-3 py-2.5 text-sm text-foreground outline-none transition-colors hover:bg-surface"
-                    >
-                      <RiFileTextLine className="h-4 w-4 text-muted" />
-                      Submit Resume
+                      <RiSettings4Line className="h-4 w-4 text-muted" />
+                      Settings
                     </Link>
                   </DropdownMenu.Item>
                   <DropdownMenu.Separator className="my-1.5 h-px bg-border" />

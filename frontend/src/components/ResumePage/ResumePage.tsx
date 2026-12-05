@@ -1,25 +1,53 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
 import FormField from "@/components/shared/FormField/FormField";
 import Spinner from "@/components/shared/Spinner/Spinner";
 import FileDropzone from "./FileDropzone";
+import { RiFilePdf2Line } from "react-icons/ri";
 
 type FormErrors = {
   file?: string;
   jobDescription?: string;
 };
 
+type ResumeSource = "default" | "upload";
+
 export default function ResumePage() {
   const router = useRouter();
   const { token } = useRequireAuth();
+  const [defaultResumeFileName, setDefaultResumeFileName] = useState<
+    string | null
+  >(null);
+  const [loadingDefault, setLoadingDefault] = useState(true);
+  const [resumeSource, setResumeSource] = useState<ResumeSource>("upload");
   const [file, setFile] = useState<File | null>(null);
   const [jobDescription, setJobDescription] = useState("");
   const [targetRole, setTargetRole] = useState("");
   const [errors, setErrors] = useState<FormErrors>({});
   const [loading, setLoading] = useState(false);
+
+  useEffect(() => {
+    if (!token) return;
+    (async () => {
+      try {
+        const res = await fetch("/api/settings", {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data?.defaultResumeFileName) {
+            setDefaultResumeFileName(data.defaultResumeFileName);
+            setResumeSource("default");
+          }
+        }
+      } finally {
+        setLoadingDefault(false);
+      }
+    })();
+  }, [token]);
 
   function handleFileChange(selected: File | null) {
     setErrors((prev) => ({ ...prev, file: undefined }));
@@ -34,7 +62,8 @@ export default function ResumePage() {
 
   function validate(): FormErrors {
     const errs: FormErrors = {};
-    if (!file) errs.file = "Please upload a PDF resume.";
+    if (resumeSource === "upload" && !file)
+      errs.file = "Please upload a PDF resume.";
     if (!jobDescription.trim())
       errs.jobDescription = "Please paste a job description.";
     return errs;
@@ -51,7 +80,7 @@ export default function ResumePage() {
     setLoading(true);
     try {
       const formData = new FormData();
-      formData.append("resume", file!);
+      if (resumeSource === "upload") formData.append("resume", file!);
       formData.append("jobDescription", jobDescription);
       if (targetRole) formData.append("targetRole", targetRole);
 
@@ -75,7 +104,8 @@ export default function ResumePage() {
       sessionStorage.setItem(
         "resumeMeta",
         JSON.stringify({
-          fileName: file!.name,
+          fileName:
+            resumeSource === "upload" ? file!.name : defaultResumeFileName,
           role: targetRole || "General",
           submittedAt: data.createdAt ?? new Date().toISOString(),
         })
@@ -115,11 +145,51 @@ export default function ResumePage() {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-6">
-              <FileDropzone
-                file={file}
-                error={errors.file}
-                onFileChange={handleFileChange}
-              />
+              {!loadingDefault && defaultResumeFileName && (
+                <div>
+                  <label className="block text-sm font-medium text-foreground">
+                    Resume source
+                  </label>
+                  <div className="mt-1.5 grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setResumeSource("default")}
+                      className={`rounded-lg border px-3 py-2.5 text-left text-sm transition-colors ${
+                        resumeSource === "default"
+                          ? "border-accent/40 bg-accent-light text-foreground"
+                          : "border-border bg-surface text-muted hover:border-accent/30"
+                      }`}
+                    >
+                      <span className="flex items-center gap-1.5 font-medium">
+                        <RiFilePdf2Line className="h-4 w-4 text-accent" />
+                        Use default
+                      </span>
+                      <span className="mt-0.5 block truncate text-xs text-muted">
+                        {defaultResumeFileName}
+                      </span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setResumeSource("upload")}
+                      className={`rounded-lg border px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                        resumeSource === "upload"
+                          ? "border-accent/40 bg-accent-light text-foreground"
+                          : "border-border bg-surface text-muted hover:border-accent/30"
+                      }`}
+                    >
+                      Upload a different one
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {resumeSource === "upload" && (
+                <FileDropzone
+                  file={file}
+                  error={errors.file}
+                  onFileChange={handleFileChange}
+                />
+              )}
 
               <FormField
                 id="targetRole"

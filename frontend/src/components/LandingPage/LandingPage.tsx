@@ -68,12 +68,6 @@ export default function LandingPage() {
                 <RiArrowRightLine className="h-4 w-4" />
               </Link>
             )}
-            <Link
-              href="/results"
-              className="rounded-lg border border-border bg-surface px-8 py-3.5 text-sm font-semibold text-foreground transition-all hover:border-accent/30 hover:bg-card"
-            >
-              See a sample output
-            </Link>
           </div>
         </div>
       </section>
