@@ -9,6 +9,7 @@ import {
   RiFileAddLine,
   RiCloseLine,
 } from "react-icons/ri";
+import { useRequireAuth } from "@/hooks/useRequireAuth";
 import type { Meta, ResumeData } from "./types";
 import ResumePreview from "./ResumePreview";
 import AtsReportPanel from "./AtsReportPanel";
@@ -24,6 +25,7 @@ function parseResume(raw: string): ResumeData | null {
 }
 
 export default function ResultsPage() {
+  useRequireAuth();
   const [resumeData, setResumeData] = useState<ResumeData | null>(null);
   const [rawText, setRawText] = useState<string>("");
   const [pdfBase64, setPdfBase64] = useState<string>("");

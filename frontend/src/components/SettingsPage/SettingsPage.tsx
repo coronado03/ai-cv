@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
+import { authFetch } from "@/lib/api";
 import Spinner from "@/components/shared/Spinner/Spinner";
 import FileDropzone from "@/components/ResumePage/FileDropzone";
 import { RiFilePdf2Line } from "react-icons/ri";
@@ -24,9 +25,7 @@ export default function SettingsPage() {
     if (!token) return;
     (async () => {
       try {
-        const res = await fetch("/api/settings", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await authFetch("/api/settings", token);
         if (res.ok) {
           setCurrent(await res.json());
         }
@@ -62,9 +61,8 @@ export default function SettingsPage() {
       const formData = new FormData();
       formData.append("resume", file);
 
-      const res = await fetch("/api/settings/resume", {
+      const res = await authFetch("/api/settings/resume", token, {
         method: "POST",
-        headers: { Authorization: `Bearer ${token}` },
         body: formData,
       });
 

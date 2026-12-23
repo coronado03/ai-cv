@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
+import { authFetch } from "@/lib/api";
 import FormField from "@/components/shared/FormField/FormField";
 import Spinner from "@/components/shared/Spinner/Spinner";
 import FileDropzone from "./FileDropzone";
@@ -33,9 +34,7 @@ export default function ResumePage() {
     if (!token) return;
     (async () => {
       try {
-        const res = await fetch("/api/settings", {
-          headers: { Authorization: `Bearer ${token}` },
-        });
+        const res = await authFetch("/api/settings", token);
         if (res.ok) {
           const data = await res.json();
           if (data?.defaultResumeFileName) {
@@ -84,11 +83,8 @@ export default function ResumePage() {
       formData.append("jobDescription", jobDescription);
       if (targetRole) formData.append("targetRole", targetRole);
 
-      const headers: Record<string, string> = { Authorization: `Bearer ${token}` };
-
-      const res = await fetch("/api/resume/submit", {
+      const res = await authFetch("/api/resume/submit", token, {
         method: "POST",
-        headers,
         body: formData,
       });
 

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRequireAuth } from "@/hooks/useRequireAuth";
+import { authFetch } from "@/lib/api";
 import { RiAddLine, RiFileTextLine, RiTimeLine, RiCheckboxCircleLine } from "react-icons/ri";
 import SubmissionHistory, { type Submission } from "./SubmissionHistory";
 
@@ -26,9 +27,7 @@ export default function DashboardPage() {
       setLoading(false);
       return;
     }
-    fetch("/api/resume/history", {
-      headers: { Authorization: `Bearer ${token}` },
-    })
+    authFetch("/api/resume/history", token)
       .then((r) => r.json())
       .then((data) => {
         if (Array.isArray(data)) setHistory(data);
@@ -41,9 +40,8 @@ export default function DashboardPage() {
     if (!confirm("Are you sure you want to remove this submission?")) return;
     setDeleting(id);
     try {
-      const res = await fetch(`/api/resume/${id}`, {
+      const res = await authFetch(`/api/resume/${id}`, token, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
         setHistory((prev) => prev.filter((s) => s.id !== id));
@@ -61,9 +59,8 @@ export default function DashboardPage() {
     if (!confirm("Are you sure you want to remove all submissions? This cannot be undone.")) return;
     setDeleting("all");
     try {
-      const res = await fetch("/api/resume/history", {
+      const res = await authFetch("/api/resume/history", token, {
         method: "DELETE",
-        headers: { Authorization: `Bearer ${token}` },
       });
       if (res.ok) {
         setHistory([]);
