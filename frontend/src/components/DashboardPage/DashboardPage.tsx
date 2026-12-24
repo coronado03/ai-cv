@@ -16,31 +16,30 @@ function formatDate(iso: string) {
 }
 
 export default function DashboardPage() {
-  const { token, user } = useRequireAuth();
+  const { user, loading: authLoading } = useRequireAuth();
   const [history, setHistory] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [deleting, setDeleting] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!token) {
-      setLoading(false);
+    if (authLoading || !user) {
       return;
     }
-    authFetch("/api/resume/history", token)
+    authFetch("/api/resume/history")
       .then((r) => r.json())
       .then((data) => {
         if (Array.isArray(data)) setHistory(data);
       })
       .catch(() => setError("Failed to load history."))
       .finally(() => setLoading(false));
-  }, [token]);
+  }, [authLoading, user]);
 
   async function handleDelete(id: string) {
     if (!confirm("Are you sure you want to remove this submission?")) return;
     setDeleting(id);
     try {
-      const res = await authFetch(`/api/resume/${id}`, token, {
+      const res = await authFetch(`/api/resume/${id}`, {
         method: "DELETE",
       });
       if (res.ok) {
@@ -59,7 +58,7 @@ export default function DashboardPage() {
     if (!confirm("Are you sure you want to remove all submissions? This cannot be undone.")) return;
     setDeleting("all");
     try {
-      const res = await authFetch("/api/resume/history", token, {
+      const res = await authFetch("/api/resume/history", {
         method: "DELETE",
       });
       if (res.ok) {

@@ -6,13 +6,13 @@ import { useAuth } from "@/contexts/AuthContext";
 
 export function useRequireAuth() {
   const router = useRouter();
-  const { token, user } = useAuth();
+  const { user, loading } = useAuth();
 
   useEffect(() => {
-    if (!token || !user) {
+    if (!loading && !user) {
       router.push("/login");
     }
-  }, [token, user, router]);
+  }, [loading, user, router]);
 
-  return { token, user };
+  return { user, loading };
 }

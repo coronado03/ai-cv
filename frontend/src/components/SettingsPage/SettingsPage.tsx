@@ -13,7 +13,7 @@ type CurrentSettings = {
 };
 
 export default function SettingsPage() {
-  const { token } = useRequireAuth();
+  const { user, loading: authLoading } = useRequireAuth();
   const [current, setCurrent] = useState<CurrentSettings | null>(null);
   const [loadingCurrent, setLoadingCurrent] = useState(true);
   const [file, setFile] = useState<File | null>(null);
@@ -22,10 +22,10 @@ export default function SettingsPage() {
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
-    if (!token) return;
+    if (authLoading || !user) return;
     (async () => {
       try {
-        const res = await authFetch("/api/settings", token);
+        const res = await authFetch("/api/settings");
         if (res.ok) {
           setCurrent(await res.json());
         }
@@ -33,7 +33,7 @@ export default function SettingsPage() {
         setLoadingCurrent(false);
       }
     })();
-  }, [token]);
+  }, [authLoading, user]);
 
   function handleFileChange(selected: File | null) {
     setError(undefined);
@@ -61,7 +61,7 @@ export default function SettingsPage() {
       const formData = new FormData();
       formData.append("resume", file);
 
-      const res = await authFetch("/api/settings/resume", token, {
+      const res = await authFetch("/api/settings/resume", {
         method: "POST",
         body: formData,
       });

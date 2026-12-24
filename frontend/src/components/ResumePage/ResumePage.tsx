@@ -18,7 +18,7 @@ type ResumeSource = "default" | "upload";
 
 export default function ResumePage() {
   const router = useRouter();
-  const { token } = useRequireAuth();
+  const { user, loading: authLoading } = useRequireAuth();
   const [defaultResumeFileName, setDefaultResumeFileName] = useState<
     string | null
   >(null);
@@ -31,10 +31,10 @@ export default function ResumePage() {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    if (!token) return;
+    if (authLoading || !user) return;
     (async () => {
       try {
-        const res = await authFetch("/api/settings", token);
+        const res = await authFetch("/api/settings");
         if (res.ok) {
           const data = await res.json();
           if (data?.defaultResumeFileName) {
@@ -46,7 +46,7 @@ export default function ResumePage() {
         setLoadingDefault(false);
       }
     })();
-  }, [token]);
+  }, [authLoading, user]);
 
   function handleFileChange(selected: File | null) {
     setErrors((prev) => ({ ...prev, file: undefined }));
@@ -83,7 +83,7 @@ export default function ResumePage() {
       formData.append("jobDescription", jobDescription);
       if (targetRole) formData.append("targetRole", targetRole);
 
-      const res = await authFetch("/api/resume/submit", token, {
+      const res = await authFetch("/api/resume/submit", {
         method: "POST",
         body: formData,
       });

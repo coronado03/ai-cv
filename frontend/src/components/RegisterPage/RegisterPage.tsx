@@ -40,7 +40,7 @@ function validate(fields: FormState): FieldErrors {
 
 export default function RegisterPage() {
   const router = useRouter();
-  const { setAuth } = useAuth();
+  const { setUser } = useAuth();
   const [fields, setFields] = useState<FormState>({
     firstName: "",
     lastName: "",
@@ -83,7 +83,7 @@ export default function RegisterPage() {
         return;
       }
 
-      setAuth(data.access_token, data.user);
+      setUser(data.user);
       router.push("/dashboard");
     } catch {
       setServerError("Unable to connect to the server. Please try again.");

@@ -183,4 +183,41 @@ describe('Auth Endpoints (e2e)', () => {
         .expect(400);
     });
   });
+
+  /* ─── GET /auth/me ────────────────────────────────────────────────────── */
+
+  describe('GET /auth/me', () => {
+    const email = 'me@auth-test.example.com';
+    const password = 'password123';
+    let accessToken: string;
+
+    beforeAll(async () => {
+      const res = await request(app.getHttpServer())
+        .post('/auth/register')
+        .send({ email, password, firstName: 'Me', lastName: 'User' });
+      accessToken = res.body.access_token;
+    });
+
+    it('should return 200 with the sanitized user for a valid bearer token', async () => {
+      const res = await request(app.getHttpServer())
+        .get('/auth/me')
+        .set('Authorization', `Bearer ${accessToken}`)
+        .expect(200);
+
+      expect(res.body).toMatchObject({ email, firstName: 'Me', lastName: 'User' });
+      expect(res.body).toHaveProperty('id');
+      expect(res.body).not.toHaveProperty('password');
+    });
+
+    it('should return 401 without a bearer token', async () => {
+      await request(app.getHttpServer()).get('/auth/me').expect(401);
+    });
+
+    it('should return 401 for an invalid bearer token', async () => {
+      await request(app.getHttpServer())
+        .get('/auth/me')
+        .set('Authorization', 'Bearer not-a-real-token')
+        .expect(401);
+    });
+  });
 });

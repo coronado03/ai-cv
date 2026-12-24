@@ -21,10 +21,10 @@ const navLinks = [
 export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
-  const { user, clearAuth } = useAuth();
+  const { user, logout } = useAuth();
 
-  function handleLogout() {
-    clearAuth();
+  async function handleLogout() {
+    await logout();
     router.push("/");
   }
 
