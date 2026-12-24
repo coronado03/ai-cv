@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { BACKEND } from "@/lib/backend";
 import { getSessionToken } from "@/lib/session";
-
-const BACKEND = process.env.BACKEND_URL ?? "http://localhost:3001";
 
 export async function GET(req: NextRequest) {
   const token = getSessionToken(req);
